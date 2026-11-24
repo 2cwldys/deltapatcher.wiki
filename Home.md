@@ -26,6 +26,11 @@ is just bytes with a hash.
 
 Click a picture to see it full size.
 
+The first time, a welcome screen offers the two ways in: keeping a game up to date, or publishing your own
+releases (**Getting started** on the Projects page opens it again). Every box folds with the arrow at the
+right of its header (up: folded, down: open), and DeltaPatcher remembers which. Less used actions are in
+**...** menus, and the (i) beside a label holds its whole explanation.
+
 **Projects**: every game, mod or server DeltaPatcher keeps up to date or releases, with its state. Check
 all, Update all, and add, share or remove projects. The picker at the top left chooses the project the
 other pages show.
@@ -37,11 +42,11 @@ other pages show.
 [![The Update page](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-update.png)](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-update.png)
 
 **Release**: what to release, where players download it from (your server over SSH, a folder, or this
-computer to test), and one button that sends only what changed.
+computer to test), one button that sends only what changed, and the project's statistics under it.
 
 [![The Release page](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-release.png)](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-release.png)
 
-**Settings**: every setting of `deltapatcher.ini`, and the log.
+**Settings**: every setting of `deltapatcher.ini`, the project's backups, and the log.
 
 [![The Settings page](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-settings.png)](https://github.com/2cwldys/deltapatcher/raw/main/docs/images/app-settings.png)
 
