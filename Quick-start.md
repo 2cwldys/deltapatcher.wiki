@@ -50,3 +50,5 @@ in this repository, or `python -m deltapatcher` from source.
 
 - To release to other people, and to sign your releases, see [Publishing a release](Publishing-a-release).
 - To host it on the internet, see [Setting up a VPS](Setting-up-a-VPS).
+- To keep several games, mods or servers apart, each with its own settings, see
+  [Several games](For-players#several-games) and [Several projects](Publishing-a-release#several-projects).
