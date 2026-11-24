@@ -8,6 +8,7 @@ Pick the page for what you want to do:
 | Host the release on a VPS (Caddy, nginx, Apache) and deploy to it over SSH | [Setting up a VPS](Setting-up-a-VPS) |
 | Use it from scripts, a launcher or a server; the settings file and logs | [Command line reference](Command-line) |
 | Keep the files in my Docker image or Pterodactyl server up to date | [Docker and Pterodactyl](Docker-and-Pterodactyl) |
+| Let an AI assistant (Claude Code, Claude Desktop, VS Code) use DeltaPatcher | [AI assistants (MCP)](MCP-server) |
 | Understand the files, or write my own client | [The store and manifest format](Store-and-manifest-format) |
 | Know what it protects, or report a security problem | [Security](Security) |
 | Fix an error message | [Troubleshooting](Troubleshooting) |
