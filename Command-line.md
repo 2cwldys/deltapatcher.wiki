@@ -448,6 +448,12 @@ checked against the SHA-256 GitHub gives for it before it is used. `--check` onl
 newer one is out). On Windows the old program is kept as `<name>.old` until the next start, because a running
 program cannot be replaced there.
 
+**A version in the file's name** follows the program: `deltapatcher-0.4.0-cli-windows-x64.exe` takes the new version's
+name when it updates itself, a build of a branch says its commit (`deltapatcher-0.4.0-main-1a2b3c4-cli-windows-x64.exe`),
+and a name with the commit alone (`deltapatcher-1a2b3c4-cli.exe`) gets the new one. Scheduled backups of DeltaPatcher's
+own go on with the new name. A script or shortcut of yours has to be given it, so name the file without a version for
+those (`deltapatcher-cli.exe`): such a name never changes, and neither does one that is started through a link.
+
 Once a day, a command run in a terminal also says when a newer DeltaPatcher is out. The setting
 `check_updates = no` turns that off; nothing is ever downloaded without asking.
 
@@ -564,7 +570,8 @@ your comments. Which file is used:
 **Projects**: that file is also the Default project. Every `.ini` in the `projects` folder beside it is a
 project, and so is any settings file listed in `project_files`. A project's file holds its own settings only:
 `[project]` (`title`, and the `description`, `website`, `install_hint` and `install_folder` shown with it and
-carried by project files), `[update]`,
+carried by project files; `project_clamav`: `no` keeps [ClamAV](Publishing-a-release#clamav) away from this project's files, and no
+project file carries it), `[update]`,
 `[publish]`, `[server]`, `[backup]` and `[torrent]` (`torrent`: share it by torrent; `torrent_id`, kept by
 DeltaPatcher; `torrent_name`; `seeds`; `seed`: seed it here; `seed_copy`: `yes`, the default, seeds from a copy
 of its release kept for seeding, `no` straight from its folder). DeltaPatcher's own stay in the main file:
