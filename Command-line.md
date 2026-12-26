@@ -5,7 +5,7 @@ deltapatcher <command> [options]
 `deltapatcher` is any of:
 - `cli\deltapatcher.bat` / `cli/deltapatcher.sh` in the repository ([cli/README.md](https://github.com/2cwldys/deltapatcher/blob/main/cli/README.md)): the
   built program when there is one, else Python from source
-- the command line from a release: `deltapatcher-cli-windows-x64.exe` (rename it
+- the command line from a release: `deltapatcher-<version>-cli-windows-x64.exe` (rename it
   `deltapatcher-cli.exe` if you like: the examples here use that name), or `deltapatcher-cli` from the Linux
   or macOS `.tar.gz`
 - `python -m deltapatcher` from source, or the `deltapatcher` command after `pip install .`
@@ -136,6 +136,7 @@ published and as repacked).
 | `--repack-archives` | Repack big `.tar.gz`, `.gz` and solid `.7z` files one file at a time so they patch inside ([Big archives](Publishing-a-release#big-archives)). Without it: the saved setting `repack_archives` (off unless you turn it on) |
 | `--no-repack-archives` | Leave every archive as it is, whatever the saved setting says |
 | `--no-prune` | Keep blobs, parts indexes and signatures no manifest names any more |
+| `--no-file-check` | Do not look at the new and changed files first ([The file check](Publishing-a-release#the-file-check)). Without it: the settings `check_files` and `clamav` |
 
 ## serve
 
@@ -165,6 +166,7 @@ folder path or a `file://` URL; default: the remembered one, else `http://localh
 | `--trust-key KEY` | The publisher's key (`ed25519:...`): the release must be signed with it. Without it, unsigned releases are accepted, and the first signed one's key is trusted (and only that key after it). `off` skips signature checks. |
 | `--workers N` | Downloads at the same time (default 4) |
 | `--header` | Extra request header, for a host that needs one (an access token, for example). It is sent only to that host, never after a redirect to another one. |
+| `--no-file-check` | Do not look at the downloaded files before they are put in place ([The file check](Publishing-a-release#the-file-check)). Without it: the settings `check_files` and `clamav` |
 | `--all` | Every project with a folder to update, each from its own settings. A folder, `--source`, `--trust-key` and `--header` are refused with it, so each project's settings, and any token, stay its own. |
 | `--jobs N` | With `--all`: how many projects at the same time (default: the setting `parallel_updates`, 3) |
 
@@ -441,14 +443,37 @@ Open the guides on the wiki in your browser (the address is printed too). `GUIDE
 deltapatcher self-update [--check]
 ```
 
-DeltaPatcher itself: is a newer release out on GitHub, and if so, put it in place of this command line
-(compared by version number: 0.2.0 < 0.3.0 < 0.10.0). The file is checked against the SHA-256 GitHub gives
-for it before it is used. `--check` only says (exit code 2 when a newer one is out). On Windows the old
-program is kept as `<name>.old` until the next start, because a running program cannot be replaced there.
-From source (Python), it says to use `git pull` instead.
+DeltaPatcher itself: is a newer one out on GitHub, and if so, put it in place of this command line. The file is
+checked against the SHA-256 GitHub gives for it before it is used. `--check` only says (exit code 2 when a
+newer one is out). On Windows the old program is kept as `<name>.old` until the next start, because a running
+program cannot be replaced there.
 
 Once a day, a command run in a terminal also says when a newer DeltaPatcher is out. The setting
 `check_updates = no` turns that off; nothing is ever downloaded without asking.
+
+**Releases or a branch.** The setting `update_from` says where newer ones come from, for the command line and
+the app alike (in the app: **Settings**, **Updates come from**):
+
+| `update_from` | What is offered |
+| --- | --- |
+| `releases` | The newest release, when its number is higher (0.2.0 < 0.3.0 < 0.10.0) |
+| `main`, or another branch | That branch's newest build, when it has commits this copy does not. Newer than a release, and less tested |
+| empty (the default) | What this copy was built from: a release follows the releases, a build of a branch that branch |
+
+```
+deltapatcher config set update_from=main
+deltapatcher self-update
+```
+
+A branch's build is named by its branch and commit, `main 1a2b3c4`; `deltapatcher version` says which one this
+is. Not every branch has builds: `self-update` says so when there is none. From a branch back to the releases:
+`update_from=releases`. The newest release is then offered, unless its number is lower than this build's; then
+the next one is.
+
+**From source.** A git clone with `update_from` naming a branch is updated by git: `self-update` moves it forward
+to the branch's newest commit. That branch has to be checked out, with no changed files and no commits of its own
+in the way; otherwise it says what is, and changes nothing. With `releases` or nothing set, it says to use
+`git pull` instead.
 
 ## mcp
 
@@ -529,10 +554,13 @@ carried by project files), `[update]`,
 `[publish]`, `[server]`, `[backup]` and `[torrent]` (`torrent`: share it by torrent; `torrent_id`, kept by
 DeltaPatcher; `torrent_name`; `seeds`; `seed`: seed it here; `seed_copy`: `yes`, the default, seeds from a copy
 of its release kept for seeding, `no` straight from its folder). DeltaPatcher's own stay in the main file:
-`[window]` (`close_to_tray`, `minimize_to_tray`, `start_with_system`, `check_updates`) and `[general]`:
+`[window]` (`close_to_tray`, `minimize_to_tray`, `start_with_system`, `check_updates`,
+`update_from`: `releases`, or a branch to [follow](#self-update)) and `[general]`:
 `parallel_updates` (how many projects Update all runs at once), `check_every_hours` (how often the window
 checks every project; 0: only when it starts), `auto_update` (update what a check finds, by itself),
-`project_files` and `current_project` (the project the app shows), `torrents` (`allow`, or `refuse`: never
+`project_files` and `current_project` (the project the app shows), `check_files` (`yes`: the
+[file check](Publishing-a-release#the-file-check)) and `clamav` (`auto`: ClamAV looks too when it is installed; `yes`: nothing
+passes without it; `no`: never), `torrents` (`allow`, or `refuse`: never
 BitTorrent, whatever a project says), `torrent_port` (6881: the port seeding listens on),
 `seed_upload_kbps` (0: no limit), `torrent_port_mapping` (`no`: nothing asks the router to forward the
 port) and `seed_copies` (where seed copies are kept: a folder that is there, of its own; empty: each inside its
